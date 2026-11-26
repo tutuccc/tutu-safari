@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>关注名单 · tutu</title><link rel="stylesheet" href="roster.css">
+</head>
+<body>
+  <aside class="rail">
+    <img class="wordmark" src="signature.png" alt="tutu">
+    <nav aria-label="名单分类">
+      <h2>关注名单</h2><div id="relations"></div>
+      <h2>管理</h2><div id="collections"></div>
+    </nav>
+    <label class="owner"><i data-icon="person.crop.circle"></i><span><small>当前账号</small><strong id="ownerName">暂无账号</strong></span><i data-icon="chevron.up.chevron.down"></i><select id="accounts" aria-label="切换当前账号"></select></label>
+  </aside>
+  <main>
+    <header><div class="heading"><h1 id="title">未回关</h1><p id="scanned"></p></div>
+      <label class="search"><i data-icon="magnifyingglass"></i><input id="search" type="search" placeholder="搜索名称或用户名" aria-label="搜索名称或用户名"><kbd aria-hidden="true">/</kbd></label>
+    </header>
+    <div class="mobile-filter"><label for="filter">名单分类</label><select id="filter"></select></div>
+    <div class="tools"><span id="stats" aria-live="polite"></span><button type="button" id="all"><i data-icon="checkmark.square"></i>选择全部结果</button></div>
+    <div class="list-scroll" id="scroll" tabindex="0" aria-label="账号列表">
+      <table><colgroup><col class="tick-col"><col><col class="handle-col"><col class="relation-col"><col class="profile-col"></colgroup>
+        <thead><tr><th><input id="pageCheck" aria-label="勾选本页" type="checkbox"></th><th scope="col">账号</th><th scope="col" class="handle-col">用户名</th><th scope="col" class="relation-col">回关关系</th><th scope="col" class="profile-col"><span class="sr">主页</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden><i data-icon="magnifyingglass"></i><strong id="emptyTitle"></strong><p id="emptyDetail"></p></div>
+    </div>
+    <footer><div id="page"></div><div class="paging"><button id="prev" aria-label="上一页"><i data-icon="chevron.left"></i></button><button id="next" aria-label="下一页"><i data-icon="chevron.right"></i></button></div></footer>
+    <p class="error" id="error" role="alert"></p>
+    <div class="dock-space" hidden id="dock"><div class="dock"><i data-icon="checkmark.circle"></i><strong id="selection" aria-live="polite"></strong><span class="separator"></span><button id="clear">清除选择</button><button class="primary" id="start">取关所选</button><button id="stop" hidden>停止任务</button></div></div>
+    <p id="progress" role="status"></p>
+  </main>
+  <dialog id="dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">确认取关</h2><p id="question"></p><div><button id="back">取消</button><button class="primary" id="accept">确认取关</button></div></dialog>
+  <script src="list.js"></script>
+</body></html>

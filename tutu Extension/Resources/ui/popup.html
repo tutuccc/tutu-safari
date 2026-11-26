@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>tutu</title><link rel="stylesheet" href="common.css">
+<body class="popup"><header class="row spread"><img class="signature" src="signature.png" alt="tutu"><button class="text" id="toggle">设置</button></header>
+<section id="home"><div class="row spread"><strong id="account">关注名单</strong><small id="status">就绪</small></div>
+<div class="metrics"><div><small>名单</small><b id="count">0</b></div><div><small>已取关</small><b id="done">0</b></div><div><small>未确认</small><b id="failed">0</b></div></div>
+<p class="message" id="note" role="status"></p><div class="actions"><button class="primary" id="scan">扫描关注列表</button><button id="open">查看名单</button><button class="stop" id="stop" hidden>停止任务</button></div></section>
+<form id="settings" class="settings" hidden><div class="pair"><label>最短间隔（秒）<input id="min" type="number" min="1" max="120" required></label><label>最长间隔（秒）<input id="max" type="number" min="1" max="180" required></label></div>
+<div class="pair"><label>扫描速度<select id="pace"><option value="fast">快速</option><option value="normal">标准</option><option value="careful">慢速</option></select></label><label>扫描人数上限<input id="limit" type="number" min="50" max="5000" required></label></div>
+<label>保留关注的账号<textarea id="keep" rows="2" placeholder="@用户名，用空格或换行分隔"></textarea></label>
+<label class="check"><input id="confirm" type="checkbox"> 取关前确认名单</label><button class="primary">保存</button>
+<details class="guide"><summary>使用指南</summary><ol><li>在 Safari 扩展设置中启用 tutu。</li><li>登录 x.com，允许 tutu 访问该网站。</li><li>扫描关注列表，在名单里勾选要取关的人。</li></ol></details></form><p class="message error" id="error" role="alert"></p>
+<script src="popup.js"></script></body></html>

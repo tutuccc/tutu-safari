@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "tutu",
+  "version": "3.2.1",
+  "description": "管理 X 关注名单，查看回关状态并取关选中的账号。",
+  "icons": {"128": "icons/app.png"},
+  "action": {"default_title": "tutu", "default_popup": "ui/popup.html", "default_icon": "icons/toolbar.png"},
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "background": {"scripts": ["worker.js"]},
+  "content_scripts": [{"matches":["https://x.com/*","https://twitter.com/*"],"js":["timeline.js"],"run_at":"document_idle"}]
+}
